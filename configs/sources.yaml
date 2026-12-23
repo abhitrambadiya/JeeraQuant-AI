@@ -1,0 +1,69 @@
+# Data Sources Configuration for JeeraQuant AI
+sources:
+  agmarknet:
+    name: "AGMARKNET"
+    description: "Agricultural Marketing Information Network, Ministry of Agriculture & Farmers Welfare"
+    url: "https://agmarknet.gov.in"
+    api_endpoint: "https://api.agmarknet.gov.in/v1/prices-and-arrivals/date-wise/specific-commodity"
+    status: "active"
+    priority: 1
+    requires_auth: false
+    requires_captcha: true
+    rate_limit_per_min: 30
+    canonical_commodity_id: 38
+    canonical_commodity_name: "Cummin Seed(Jeera)"
+
+  datagov:
+    name: "Data.gov.in"
+    description: "Open Government Data (OGD) Platform India - Current Daily Mandi Prices"
+    url: "https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi"
+    api_endpoint: "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+    status: "configured"
+    priority: 2
+    requires_auth: true
+    env_key: "DATAGOV_API_KEY"
+
+  ncdex:
+    name: "NCDEX"
+    description: "National Commodity & Derivatives Exchange Limited - Bhavcopy & Futures"
+    url: "https://ncdex.com"
+    bhavcopy_endpoint: "https://www.ncdex.com/markets/bhavcopy"
+    status: "active"
+    priority: 1
+    requires_auth: false
+
+  nasa_power:
+    name: "NASA POWER"
+    description: "NASA Prediction of Worldwide Energy Resources - Agroclimatology"
+    url: "https://power.larc.nasa.gov"
+    api_endpoint: "https://power.larc.nasa.gov/api/temporal/daily/point"
+    status: "connected"
+    priority: 1
+    requires_auth: false
+    parameters: ["T2M", "T2M_MAX", "T2M_MIN", "PRECTOTCORR", "RH2M", "ALLSKY_SFC_SW_DWN"]
+
+  open_meteo:
+    name: "Open-Meteo"
+    description: "Historical Weather Reanalysis & Archived Forecasts"
+    url: "https://open-meteo.com"
+    archive_endpoint: "https://archive-api.open-meteo.com/v1/archive"
+    forecast_endpoint: "https://api.open-meteo.com/v1/forecast"
+    status: "connected"
+    priority: 2
+    requires_auth: false
+
+  spices_board:
+    name: "Spices Board India"
+    description: "Ministry of Commerce and Industry - Cumin Export Statistics"
+    url: "https://www.indianspices.com"
+    status: "active"
+    priority: 1
+    requires_auth: false
+
+  crop_statistics:
+    name: "DES Agri Crop Production (APY)"
+    description: "Department of Agriculture & Farmers Welfare - Area, Production and Yield"
+    url: "https://data.desagri.gov.in"
+    status: "active"
+    priority: 1
+    requires_auth: false

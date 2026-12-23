@@ -1,0 +1,40 @@
+# Application and Local Workstation Settings
+app:
+  name: "JeeraQuant AI"
+  version: "1.0.0"
+  tagline: "Agricultural Commodity Intelligence & Forecasting"
+  primary_market: "unjha"
+  currency: "INR"
+  unit: "quintal"
+  timezone: "Asia/Kolkata"
+
+paths:
+  base_dir: "."
+  database: "database/jeeraquant.duckdb"
+  parquet_bronze: "data/bronze"
+  parquet_silver: "data/silver"
+  parquet_gold: "data/gold"
+  parquet_features: "data/features"
+  parquet_predictions: "data/predictions"
+  models_dir: "models"
+  experiments_dir: "experiments"
+  logs_dir: "logs"
+
+compute:
+  max_workers: 4
+  enable_mps: true
+  enable_cuda: false
+  memory_limit_gb: 8
+
+api:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+    - "http://localhost:8000"
+
+scheduler:
+  enabled: true
+  daily_sync_time: "18:30" # Post-market close IST
+  weekly_sync_day: "sunday"

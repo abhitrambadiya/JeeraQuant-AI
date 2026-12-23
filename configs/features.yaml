@@ -1,0 +1,71 @@
+# Centralized Feature Engineering Catalog
+feature_groups:
+  price_features:
+    enabled: true
+    description: "Autoregressive lags, rolling statistics, momentum, and volatility"
+    lags: [1, 3, 7, 14, 30, 60, 90, 180]
+    windows: [7, 14, 30, 60, 90]
+    metrics:
+      - "rolling_mean"
+      - "rolling_std"
+      - "rolling_min"
+      - "rolling_max"
+      - "rolling_median"
+      - "log_return"
+      - "price_momentum"
+      - "parkinson_volatility"
+
+  supply_features:
+    enabled: true
+    description: "Mandi arrivals volume, arrival momentum, and price-arrival elasticity"
+    lags: [1, 7, 14, 30]
+    windows: [7, 30, 60]
+    metrics:
+      - "arrival_volume_sma"
+      - "arrival_momentum"
+      - "price_arrival_spread"
+      - "peak_arrival_ratio"
+
+  seasonal_features:
+    enabled: true
+    description: "Agricultural calendar cycles, Fourier terms, crop growth phases"
+    cyclical_encodings:
+      - "day_of_year_sin"
+      - "day_of_year_cos"
+      - "month_sin"
+      - "month_cos"
+    crop_stages:
+      sowing: [10, 11, 12] # Oct - Dec
+      vegetative: [12, 1]  # Dec - Jan
+      flowering: [1, 2]    # Jan - Feb
+      harvesting: [2, 3, 4]# Feb - Apr
+      peak_arrivals: [3, 4, 5] # Mar - May
+
+  futures_features:
+    enabled: true
+    description: "NCDEX contract basis, term structure, open interest momentum"
+    lags: [1, 5, 20]
+    metrics:
+      - "basis_spot_futures"
+      - "basis_pct"
+      - "open_interest_change"
+      - "volume_sma_ratio"
+
+  weather_features:
+    enabled: true
+    description: "Cumulative rainfall, heat stress, GDD, drought anomalies"
+    lags: [7, 30, 60, 90]
+    metrics:
+      - "rainfall_cumulative_30d"
+      - "rainfall_cumulative_90d"
+      - "heat_stress_days_above_35c"
+      - "temperature_anomaly_30d"
+      - "flowering_frost_risk_days"
+
+  macro_features:
+    enabled: true
+    description: "Spice Board export stats, production estimates"
+    metrics:
+      - "export_growth_yoy"
+      - "export_value_per_ton"
+      - "annual_production_rev"

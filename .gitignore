@@ -1,0 +1,49 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+catboost_info/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/.vercel/
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Cloudflare
+.wrangler/
+.dev.vars
+
+# Runtime logs & generated local artifacts
+logs/
+*.log
+database/*.duckdb
+database/*.duckdb.wal
+database/backups/
+models/checkpoints/
+models/production/
+models/registry/
+data/raw/
+data/features/
+data/bronze/
+data/exports/
+data/imports/
+data/predictions/
+data/quarantine/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

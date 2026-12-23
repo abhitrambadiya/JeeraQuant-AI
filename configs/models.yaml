@@ -1,0 +1,74 @@
+# Machine Learning Models Configuration
+horizons:
+  short_7: 7
+  short_15: 15
+  medium_30: 30
+  long_60: 60
+  principal_90: 90
+
+models:
+  baseline_naive:
+    name: "Seasonal & Random Walk Baselines"
+    family: "baseline"
+    enabled: true
+    models: ["last_price", "seasonal_naive_52w", "moving_average_30d", "ar1_benchmark"]
+
+  lightgbm:
+    name: "LightGBM Gradient Booster"
+    family: "gbm"
+    enabled: true
+    target_type: "log_return" # direct horizon log return
+    optuna_trials: 30
+    default_params:
+      n_estimators: 350
+      learning_rate: 0.03
+      num_leaves: 31
+      max_depth: 6
+      min_child_samples: 20
+      feature_fraction: 0.8
+      bagging_fraction: 0.8
+      lambda_l1: 0.1
+      lambda_l2: 1.0
+      random_state: 42
+      verbose: -1
+
+  catboost:
+    name: "CatBoost Regressor"
+    family: "gbm"
+    enabled: true
+    target_type: "log_return"
+    optuna_trials: 25
+    default_params:
+      iterations: 350
+      learning_rate: 0.04
+      depth: 6
+      l2_leaf_reg: 3.0
+      random_seed: 42
+      verbose: 0
+
+  sarimax:
+    name: "SARIMAX Statistical Benchmark"
+    family: "statistical"
+    enabled: true
+    frequency: "W-FRI" # Weekly alignment to handle irregular trading gaps cleanly
+    default_order: [1, 1, 1]
+    default_seasonal_order: [1, 1, 0, 52]
+
+  tft:
+    name: "Temporal Fusion Transformer"
+    family: "deep_learning"
+    enabled: true
+    device: "cpu" # Auto-switches to MPS/CUDA if available
+    encoder_length: 90
+    prediction_horizon: 13 # 13 weekly steps = 90 days
+    hidden_size: 32
+    attention_head_size: 4
+    dropout: 0.1
+    learning_rate: 0.001
+    max_epochs: 20
+
+ensemble:
+  method: "inverse_variance_weighted"
+  uncertainty_method: "conformal_residual_quantile"
+  quantiles: [0.10, 0.50, 0.90]
+  min_models: 2

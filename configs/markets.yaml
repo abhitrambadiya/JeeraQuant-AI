@@ -1,0 +1,91 @@
+# Market and Regional Configuration
+markets:
+  - id: "unjha"
+    name: "Unjha"
+    state: "Gujarat"
+    state_code: "GJ"
+    district: "Mehsana"
+    is_primary_benchmark: true
+    market_type: "APMC Mandi"
+    agmarknet_market_id: "UNJHA"
+    latitude: 23.8042
+    longitude: 72.3965
+    timezone: "Asia/Kolkata"
+    description: "Asia's largest cumin market and primary spot pricing benchmark"
+
+  - id: "rajkot"
+    name: "Rajkot"
+    state: "Gujarat"
+    state_code: "GJ"
+    district: "Rajkot"
+    is_primary_benchmark: false
+    market_type: "APMC Mandi"
+    agmarknet_market_id: "RAJKOT"
+    latitude: 22.3039
+    longitude: 70.8022
+    timezone: "Asia/Kolkata"
+    description: "Major Saurashtra region agricultural trading hub"
+
+  - id: "gondal"
+    name: "Gondal"
+    state: "Gujarat"
+    state_code: "GJ"
+    district: "Rajkot"
+    is_primary_benchmark: false
+    market_type: "APMC Mandi"
+    agmarknet_market_id: "GONDAL"
+    latitude: 21.9619
+    longitude: 70.7923
+    timezone: "Asia/Kolkata"
+    description: "Key secondary Gujarat cumin and spice trading mandi"
+
+  - id: "jodhpur"
+    name: "Jodhpur"
+    state: "Rajasthan"
+    state_code: "RJ"
+    district: "Jodhpur"
+    is_primary_benchmark: false
+    market_type: "APMC Mandi"
+    agmarknet_market_id: "JODHPUR"
+    latitude: 26.2389
+    longitude: 73.0243
+    timezone: "Asia/Kolkata"
+    description: "Western Rajasthan cumin consolidation market"
+
+  - id: "nagaur"
+    name: "Nagaur"
+    state: "Rajasthan"
+    state_code: "RJ"
+    district: "Nagaur"
+    is_primary_benchmark: false
+    market_type: "APMC Mandi"
+    agmarknet_market_id: "NAGAUR"
+    latitude: 27.1983
+    longitude: 73.7493
+    timezone: "Asia/Kolkata"
+    description: "Heart of central Rajasthan cumin cultivation zone"
+
+  - id: "merta_city"
+    name: "Merta City"
+    state: "Rajasthan"
+    state_code: "RJ"
+    district: "Nagaur"
+    is_primary_benchmark: false
+    market_type: "APMC Mandi"
+    agmarknet_market_id: "MERTA_CITY"
+    latitude: 26.6500
+    longitude: 74.0300
+    timezone: "Asia/Kolkata"
+    description: "Renowned high-volume spice auction mandi in Rajasthan"
+
+growing_regions:
+  - id: "gujarat_north"
+    name: "North Gujarat (Mehsana, Patan, Banaskantha)"
+    latitude: 23.85
+    longitude: 72.40
+    weight: 0.50
+  - id: "rajasthan_west"
+    name: "Western Rajasthan (Jodhpur, Nagaur, Barmer, Jalore)"
+    latitude: 26.50
+    longitude: 73.20
+    weight: 0.50
