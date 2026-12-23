@@ -180,8 +180,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ health }) => {
       {/* Local machine diagnostics */}
       <section className="rounded-xl border border-line bg-surface p-5 md:p-6 space-y-4">
         <SectionHeader
-          title="Local engine"
-          description="All data processing and model training run directly on this computer."
+          title="Engine & diagnostics"
+          description="Runtime environment details reported by the active API."
         />
         <dl className="divide-y divide-line text-sm">
           <div className="py-2.5 flex items-center justify-between gap-4">
@@ -189,13 +189,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ health }) => {
             <dd className="text-ink font-medium">{hardware.platform || "—"}</dd>
           </div>
           <div className="py-2.5 flex items-center justify-between gap-4">
-            <dt className="text-ink-muted">CPU cores</dt>
-            <dd className="text-ink font-medium tabular-nums">
-              {hardware.cpu_cores ? `${hardware.cpu_cores} logical cores` : "—"}
-            </dd>
+            <dt className="text-ink-muted">Database</dt>
+            <dd className="text-ink font-medium">{health?.database?.engine || "—"}</dd>
           </div>
           <div className="py-2.5 flex items-center justify-between gap-4">
-            <dt className="text-ink-muted">ML acceleration</dt>
+            <dt className="text-ink-muted">Compute</dt>
             <dd className="text-ink font-medium">{hardware.acceleration || "—"}</dd>
           </div>
         </dl>

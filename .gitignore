@@ -25,6 +25,8 @@ frontend/next-env.d.ts
 # Cloudflare
 .wrangler/
 .dev.vars
+cloudflare/.seed/
+cloudflare/node_modules/
 
 # Runtime logs & generated local artifacts
 logs/

@@ -528,15 +528,21 @@ export const PriceForecastPage: React.FC<PriceForecastPageProps> = ({
                       {[
                         {
                           label: "Higher supply",
-                          value: scenarioResult.scenarios.higher_supply?.[90],
+                          value:
+                            scenarioResult.scenarios.HIGH_SUPPLY?.[90] ??
+                            scenarioResult.scenarios.higher_supply?.[90],
                         },
                         {
                           label: "Weather shock",
-                          value: scenarioResult.scenarios.adverse_weather?.[90],
+                          value:
+                            scenarioResult.scenarios.ADVERSE_WEATHER?.[90] ??
+                            scenarioResult.scenarios.adverse_weather?.[90],
                         },
                         {
                           label: "Export surge",
-                          value: scenarioResult.scenarios.strong_export_demand?.[90],
+                          value:
+                            scenarioResult.scenarios.STRONG_EXPORT?.[90] ??
+                            scenarioResult.scenarios.strong_export_demand?.[90],
                         },
                       ].map((s) => {
                         const val = Number(s.value || 0);

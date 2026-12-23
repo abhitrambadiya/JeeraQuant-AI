@@ -125,10 +125,9 @@ export default function DashboardHome() {
                 <div className="flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 text-warning shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="font-medium text-ink">Local API server is not reachable</p>
+                    <p className="font-medium text-ink">Unable to load market data</p>
                     <p className="text-xs text-ink-secondary mt-0.5">
-                      Start the backend at <code className="font-mono">127.0.0.1:8000</code> (or run{" "}
-                      <code className="font-mono">scripts/start_all.sh</code>) to load live mandi prices and forecasts.
+                      Could not reach the <code className="font-mono">/api</code> endpoint. Click Retry to try again.
                     </p>
                   </div>
                 </div>
